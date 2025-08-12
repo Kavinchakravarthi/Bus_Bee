@@ -1,0 +1,49 @@
+.btn-primary {
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  transition: all 0.3s;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+}
+
+/* Light theme adjustments */
+.container {
+  background-color: white;
+}
+
+h2, h3 {
+  color: #1f2937; /* Dark gray for text */
+}
+
+.bg-gray-900, .bg-gray-800, .bg-gray-700, .bg-gray-600 {
+  background-color: white !important;
+  border-color: #e5e7eb !important; /* Light gray border */
+}
+
+.text-white {
+  color: #1f2937 !important; /* Dark text */
+}
+
+.text-gray-400 {
+  color: #6b7280 !important; /* Medium gray text */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .grid-cols-3 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  
+  nav.flex {
+    flex-direction: column;
+  }
+  
+  nav button {
+    width: 100%;
+    border-bottom-width: 1px;
+  }
+}

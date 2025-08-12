@@ -1,0 +1,144 @@
+<div id="reports" class="reports-section">
+  <h2 class="section-title">Reports</h2>
+  
+  <!-- Charts Section -->
+  <div class="charts-grid">
+    <!-- Annual Revenue Chart -->
+    <div class="chart-container">
+      <h3 class="chart-title">Annual Revenue</h3>
+      <div class="chart-wrapper">
+        <canvas id="revenueChart"></canvas>
+      </div>
+    </div>
+    
+    <!-- Monthly Revenue Chart -->
+    <div class="chart-container">
+      <h3 class="chart-title">Monthly Revenue</h3>
+      <div class="chart-wrapper">
+        <canvas id="monthlyRevenueChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticket Sales Report -->
+  <div class="report-container">
+    <h3 class="report-title">Ticket Sales Report</h3>
+    <div class="report-controls">
+      <div class="date-control">
+        <label for="report-from-date" class="control-label">From Date</label>
+        <input type="date" id="report-from-date" [(ngModel)]="fromDate" 
+               class="date-input">
+      </div>
+      <div class="date-control">
+        <label for="report-to-date" class="control-label">To Date</label>
+        <input type="date" id="report-to-date" [(ngModel)]="toDate" 
+               class="date-input">
+      </div>
+      <button (click)="generateTicketSalesReport()" class="generate-btn">
+        Generate Report
+      </button>
+      <button (click)="printReport()" class="print-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M5 4v3H4a2 2 0 00-2 2v3a2 2 0 002 2h1v2a2 2 0 002 2h6a2 2 0 002-2v-2h1a2 2 0 002-2V9a2 2 0 00-2-2h-1V4a2 2 0 00-2-2H7a2 2 0 00-2 2zm8 0H7v3h6V4zm0 8H7v4h6v-4z" clip-rule="evenodd" />
+        </svg>
+        Print Report
+      </button>
+    </div>
+    <div class="report-table-container">
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Tickets Sold</th>
+            <th>Total Revenue</th>
+            <th>Most Popular Route</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let report of filteredSalesData">
+            <td data-label="Date">{{ report.date | date:'mediumDate' }}</td>
+            <td data-label="Tickets Sold">{{ report.ticketsSold }}</td>
+            <td data-label="Total Revenue">₹{{ report.totalRevenue | number }}</td>
+            <td data-label="Popular Route">{{ report.popularRoute }}</td>
+          </tr>
+          <tr *ngIf="filteredSalesData.length > 0" class="total-row">
+            <td>Total</td>
+            <td>{{ getTotalTickets() }}</td>
+            <td>₹{{ getTotalRevenue() | number }}</td>
+            <td>-</td>
+          </tr>
+        </tbody>
+      </table>
+      <div *ngIf="filteredSalesData.length === 0" class="no-data">
+        No data available for the selected date range
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Report (hidden until print) -->
+  <div id="printable-report" class="printable-report" *ngIf="showPrintView">
+    <div class="print-header">
+      <div class="company-info">
+        <h1 class="company-name">BusExpress</h1>
+        <p class="company-address">123 Transit Way, Cityville, ST 12345</p>
+      </div>
+      <div class="report-info">
+        <h2 class="print-title">Ticket Sales Report</h2>
+        <p class="report-period">{{ fromDate | date:'mediumDate' }} - {{ toDate | date:'mediumDate' }}</p>
+      </div>
+    </div>
+
+    <div class="print-meta">
+      <div class="meta-item">
+        <span class="meta-label">Report Generated:</span>
+        <span class="meta-value">{{ today | date:'mediumDate' }} at {{ today | date:'shortTime' }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Prepared By:</span>
+        <span class="meta-value">BusExpress Admin</span>
+      </div>
+    </div>
+
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Tickets Sold</th>
+          <th>Total Revenue</th>
+          <th>Most Popular Route</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let report of filteredSalesData">
+          <td>{{ report.date | date:'mediumDate' }}</td>
+          <td class="text-right">{{ report.ticketsSold }}</td>
+          <td class="text-right">₹{{ report.totalRevenue | number }}</td>
+          <td>{{ report.popularRoute }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="print-summary">
+      <h3 class="summary-title">Report Summary</h3>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span class="summary-label">Total Tickets Sold:</span>
+          <span class="summary-value">{{ getTotalTickets() }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Total Revenue:</span>
+          <span class="summary-value">₹{{ getTotalRevenue() | number:'1.2-2' }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Average Daily Revenue:</span>
+          <span class="summary-value">₹{{ getAverageRevenue() | number:'1.2-2' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="print-footer">
+      <p>© 2023 BusExpress. All rights reserved.</p>
+      <p class="page-number">Page 1 of 1</p>
+    </div>
+  </div>
+</div>
